@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121315">
+<title>Aula</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+html,body{height:100%;overflow:hidden}
+body{padding:0!important;background:#121315;color:#ededea}
+.aula{height:100dvh;max-width:1000px;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 12px)}
+.cab{display:flex;align-items:center;gap:12px}
+.ib{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .1s}
+.ib:active{transform:scale(.92)}.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ib.g{width:60px;height:60px;background:#ededea;color:#18191b}.ib.g svg{fill:currentColor;width:26px;height:26px}
+.trilho{flex:1;height:4px;border-radius:9px;background:#ffffff24;overflow:hidden}.trilho i{display:block;height:100%;background:#f0b63c;transform-origin:left;transform:scaleX(0)}
+.lousa{position:relative;margin:12px 0 0;background:#fafaf8;color:#18191b;border-radius:22px;overflow:hidden}
+.c{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;overflow:hidden auto}
+.c.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.c h2{font-size:clamp(1.55rem,6.4vw,2.7rem);line-height:1.1;letter-spacing:-.008em;margin:0;font-weight:600;text-wrap:balance}
+.r{opacity:0;transform:translateY(12px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}.r.on{opacity:1;transform:none}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.duo div{border-radius:20px;padding:18px 14px;background:#f0efeb}.duo div+div{background:#18191b;color:#fafaf8}
+.duo b{display:block;font-weight:600;font-size:clamp(1.5rem,6vw,2.4rem);letter-spacing:-.008em;line-height:1.1}
+.incs{display:grid;gap:9px}
+.in{border:1px solid #e6e4de;display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:10px 12px;line-height:1.25}
+.in>b{font-size:1.35rem;text-align:center}.in em{font-style:normal;font-weight:500;border-radius:99px;padding:4px 12px;font-size:.9rem;background:#f0efeb;color:#18191b}
+
+.in.foco{box-shadow:inset 0 0 0 1.5px #18191b}.in u{text-decoration-color:#e9a820;text-decoration-thickness:2px;text-underline-offset:2px}
+.mapa{width:100%;flex:1;min-height:0;max-height:330px}.hora{font-size:2.4rem;font-weight:600;letter-spacing:-.008em;font-variant-numeric:tabular-nums;line-height:1}
+.linhah{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#c-questao,.t-quiz{justify-content:flex-start!important}
+.gg{font-size:clamp(1.9rem,8vw,3.4rem)!important}.faixa{background:#f0efeb;border-radius:18px;padding:24px 18px;font-weight:600;font-size:clamp(1.35rem,5.6vw,2.3rem);line-height:1.18;letter-spacing:-.005em;text-align:center;text-wrap:balance}
+.pe{color:#6a6b6e}.incs{gap:7px}.t-lista .in{padding:8px 10px}.t-lista .in span{display:block}.t-lista .in em{display:table;margin-top:5px;grid-column:auto}.t-lista .in{grid-template-columns:44px minmax(0,1fr)!important}.t-lista .in>b{font-size:1.15rem}
+.duo p,.duo div{line-height:1.3}
+.lousa .opt{color:#18191b;background:#fff;border-color:#dcdad4;margin:0;padding:11px 14px;min-height:46px}
+.ops{display:grid;gap:8px}.ops.tres{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}.ops.tres .opt{text-align:center;padding:11px 0}
+.ops .ok{border-color:#1f7a50!important;background:#e4f1ea!important}.ops .bad{border-color:#b5402f!important;background:#f8e7e3!important}
+.palco{display:grid;grid-template-columns:88px minmax(0,1fr) 88px;align-items:end;gap:6px;height:100px}
+.pers{align-self:end;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s;transform-origin:bottom;transform:scale(.84);opacity:.55}
+.pers svg{display:block;width:100%}.pers.fala{transform:none;opacity:1}
+.fala-t{height:5.4em;display:flex;flex-direction:column;justify-content:center;padding:0 6px;text-align:center;font-weight:500;font-size:clamp(.95rem,3.9vw,1.2rem);line-height:1.35;text-wrap:balance}
+.fala-t small{display:block;color:#9b9ca0;font-weight:500;margin-bottom:2px}
+.ctl{display:flex;justify-content:center;align-items:center;gap:16px;align-self:center}
+@media(max-width:699px){.aula{font-size:1rem}.t-grande{gap:8px}.t-grande .faixa{padding:18px 16px}.c{padding:18px 16px}.in em{font-size:.82rem;padding:4px 9px}.c h2{font-size:1.4rem}.c{gap:10px}#c-questao{padding-top:14px;font-size:.96rem;line-height:1.4}#c-questao .opt{padding:9px 10px;font-size:.93rem}.in{grid-template-columns:28px minmax(0,1fr) auto;gap:8px;padding:10px}#c-questao .ops{grid-template-columns:1fr 1fr}#c-questao .opt:last-child{grid-column:1/-1}.t-quiz{padding-top:12px;font-size:.94rem;line-height:1.36}.t-quiz .ops{gap:6px}.lousa .t-quiz .opt{padding:7px 12px;font-size:.93rem;min-height:44px}.ops.tres .opt{font-size:.92rem}}
+@media(min-width:700px){.palco{grid-template-columns:180px 1fr 180px;height:150px}.pers{max-width:135px}.pers#p-teo{justify-self:end}.fala-t{height:4.2em}.c{padding:36px 48px}}
+</style>
+</head>
+<body>
+<div class="aula">
+  <div class="cab"><a class="ib" href="./" aria-label="Fechar aula"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></a><div class="trilho"><i id="prog"></i></div></div>
+  <div class="lousa">
+    <section class="c" id="c-fim"><h2 id="fim-t"></h2><p id="fim-p"></p><a class="btn" id="prox" style="background:#18191b;color:#fff;text-align:center">Próxima aula</a><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sec" href="./" style="background:#f0efeb;color:#18191b">Voltar à trilha</a><button class="btn sec" id="rever" style="background:#f0efeb;color:#18191b">Rever aula</button></div></section>
+  </div>
+  <div class="fala-t" id="fala" aria-live="polite"></div>
+  <div class="palco"><div class="pers" id="p-prof"></div><div class="ctl"><button class="ib" id="volta" aria-label="Fala anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ib g" id="play" aria-label="Tocar ou pausar"></button><button class="ib" id="vai" aria-label="Próxima fala"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="pers" id="p-teo"></div></div>
+</div>
+<script type="module">
+import { PERSONAGENS } from "./js/personagens.js";
+import * as Cofre from "./js/cofre.js";
+import { chave } from "./js/nuvem.js";
+Cofre.ligar(chave);
+try { if (!JSON.parse(localStorage.getItem("pctoapp.conta") || "{}").token) location.replace("./"); } catch { /* sem armazenamento */ }
+const ID = (new URLSearchParams(location.search).get("a") || "flagrante").replace(/[^a-z]/g, "");
+const $ = (s) => document.querySelector(s), todos = (s) => document.querySelectorAll(s);
+const ler = (f) => Cofre.json(`aulas/${ID}/${f}`).catch((e) => { if (e.semChave) { location.replace("./"); return new Promise(() => {}); } throw e; });
+const [{ titulo, cenas, ops: OPS, F, prof = "ramos" }, BOCA] = await Promise.all([ler("aula.json"), ler("boca.json").catch(() => ({}))]);
+document.title = titulo; if (ID === "flagrante") $(".lousa").insertAdjacentHTML("afterbegin", await Cofre.json("cenas"));
+const lado = (arq) => (arq.startsWith("teo") ? "#p-teo" : "#p-prof"); // o professor fica à esquerda e o Téo à direita
+$("#p-prof").innerHTML = PERSONAGENS[prof].svg; $("#p-teo").innerHTML = PERSONAGENS.teo.svg;
+// Cenas prontas: título, frase grande, comparação, lista que vai aparecendo e questão
+const TIPOS = {
+  titulo: (c) => `<h2 class="gg">${c.h}</h2>${c.p ? `<p>${c.p}</p>` : ""}`,
+  grande: (c) => `<h2>${c.h}</h2><div class="faixa r" data-at=".12">${c.txt}</div>${c.p ? `<p class="r" data-at=".45">${c.p}</p>` : ""}`,
+  duo: (c) => `<h2>${c.h}</h2><div class="duo"><div class="r" data-at=".12"><b>${c.a[0]}</b>${c.a[1]}</div><div class="r" data-at=".5"><b>${c.b[0]}</b>${c.b[1]}</div></div>${c.pe ? `<p class="pe">${c.pe}</p>` : ""}`,
+  lista: (c) => `<h2>${c.h}</h2><div class="incs">${c.itens.map(([n, t, g, cor], i) => `<div class="in r ${cor}" data-i="${i + 1}"><b>${n}</b><span>${t}<em>${g}</em></span></div>`).join("")}</div>`,
+  quiz: (c) => `<p>${c.txt}</p>`,
+};
+if (cenas.length) todos(".c:not(#c-fim)").forEach((e) => e.remove()); // as cenas desenhadas à mão são só do flagrante
+for (const [id, tipo, c] of cenas) $(".lousa").insertAdjacentHTML("beforeend", `<section class="c t-${tipo}" id="c-${id}">${TIPOS[tipo](c)}</section>`);
+for (const [, cena, , , op] of F) if (op && !$("#ops-" + op)) $("#c-" + cena).insertAdjacentHTML("beforeend", `<div class="ops ${tipoQuiz(cena) || OPS[op][0].some((o) => o.length > 13) ? "" : "tres"}" id="ops-${op}" style="--n:${OPS[op][0].length}"></div>`);
+function tipoQuiz(id) { return cenas.find((c) => c[0] === id)?.[1] === "quiz"; }
+// itens que aparecem em cada fala da lista: só os novos entram durante a voz
+const antes = (n) => (n && F[n - 1][1] === F[n][1] ? F[n - 1][2] : 0);
+// baixa tudo uma vez para o service worker guardar (aula funciona sem internet)
+const SOM = {}, som = (n) => (SOM[n] ??= Cofre.som(`aulas/${ID}/${n}.m4a`).then((u) => (SOM[n] = u), (e) => { delete SOM[n]; throw e; })); await som(F[0][0]); for (const [n] of F) if (!SOM[n]) som(n).catch(() => {});
+const mao = ID === "flagrante"; // só ela tem cenas desenhadas à mão
+const LISTA = await Cofre.json("aulas/lista.json").catch(() => []), PROX = LISTA[LISTA.findIndex((x) => x.id === ID) + 1]; // a seguinte na trilha
+$("#fim-p").textContent = PROX ? `A seguir: ${PROX.titulo}` : "Esta era a última aula da trilha."; if (PROX) $("#prox").href = `aula.html?a=${PROX.id}`; else $("#prox").remove();
+const marcada = {}, au = new Audio(); au.preload = "auto";
+let k = 0, espera = false;
+const rua = $("#rua"), LEN = rua?.getTotalLength();
+function noCaminho(el, t) { const s = Math.max(0, Math.min(1, t)) * LEN, a = rua.getPointAtLength(s), b = rua.getPointAtLength(Math.min(LEN, s + 1)), c = rua.getPointAtLength(Math.max(0, s - 1));
+  el.setAttribute("transform", `translate(${a.x} ${a.y}) rotate(${Math.atan2(b.y - c.y, b.x - c.x) * 57.3})`); }
+function opcoes(id, el) {
+  const [ops, certa] = OPS[id], m = marcada[id];
+  el.innerHTML = ops.map((o, i) => `<button class="opt ${m == null ? "" : i === certa ? "ok" : i === m ? "bad" : ""}" ${m == null ? "" : "disabled"} data-o="${i}">${o}</button>`).join("");
+  el.onclick = (e) => { const b = e.target.closest("[data-o]"); if (!b || marcada[id] != null) return; marcada[id] = +b.dataset.o; opcoes(id, el); espera = false; ir(k + 1, true); };
+}
+// Desenha tudo a partir da fala atual e da fração já falada: voltar e avançar nunca deixa resto na tela.
+function quadro() {
+  if (k >= F.length) return;
+  const [arq, cena, inc, txt] = F[k], f = au.duration ? au.currentTime / au.duration : 0, quem = arq.replace(/\d+/, "");
+  $("#prog").style.transform = `scaleX(${(k + f) / F.length})`;
+  const fr = txt.split("|"), tot = txt.length; let ac = 0, leg = fr[fr.length - 1];
+  for (const x of fr) { ac += x.length + 1; if (f * tot < ac) { leg = x; break; } }
+  if (espera) leg = fr[fr.length - 1];
+  const html = `<small>${PERSONAGENS[quem].nome}</small>${leg}`; if ($("#fala")._h !== html) $("#fala").innerHTML = $("#fala")._h = html;
+  const env = BOCA[arq] || [], m = au.paused ? 0 : (env[Math.floor(au.currentTime * 15)] || 0);
+  $(lado(arq)).style.setProperty("--m", m);
+  const primeira = k === 0 || F[k - 1][1] !== cena;
+  todos(`#c-${CSS.escape(cena)} .r[data-at]`).forEach((e) => e.classList.toggle("on", !primeira || f >= +e.dataset.at));
+  const de = antes(k);
+  todos(`#c-${CSS.escape(cena)} .in`).forEach((e) => { const i = +e.dataset.i, novo = i > de && i <= inc, t = ID === "flagrante" ? { 1: .3, 2: .58, 3: .05, 4: .03 }[i] : .08 + ((i - de - 1) / Math.max(1, inc - de)) * .8;
+    e.classList.toggle("on", i <= inc && (!novo || f >= t)); e.classList.toggle("foco", novo && f >= t); });
+  if (mao && cena === "abre") $("#ladrao").setAttribute("transform", `translate(${f * 70} 0)`);
+  if (mao && cena === "caso") { const g = arq === "ramos5" && !espera ? Math.max(0, Math.min(1, (f - .14) / .68)) : 1, min = Math.round(g * 24) * 5;
+    noCaminho($("#moto"), .16 + g * .78); noCaminho($("#vtr"), .02 + g * .83); $("#rastro").style.strokeDashoffset = 1 - (.02 + g * .83);
+    $("#hora").textContent = `${15 + Math.floor(min / 60)}:${String(min % 60).padStart(2, "0")}`; $("#hstatus").textContent = g < .1 ? "Moto roubada" : g < 1 ? "Perseguição sem parar" : "Alcançado"; 
+    }
+  for (const op in OPS) if (!tipoQuiz(cena) && op !== "q") $("#ops-" + op).style.visibility = (espera && F[k][4] === op) || marcada[op] != null ? "visible" : "hidden";
+  if (mao && cena === "303") $("#perm").style.strokeDashoffset = arq === "teo7" ? 0 : 1 - Math.max(0, Math.min(1, (f - .3) / .6));
+}
+const ICO = { play: '<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>', pausa: '<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>' };
+function botao() { $("#play").innerHTML = au.paused ? ICO.play : ICO.pausa; }
+let inicio = Date.now(), contou = false;
+function concluir() { // conta como estudo no app
+  if (contou) return; contou = true;
+  try { const K = "pctoapp.v1", S = JSON.parse(localStorage.getItem(K) || "{}"), t = Date.now(); (S.sessoes ||= []).push({ inicio, fim: t, min: Math.max(1, Math.round((t - inicio) / 60000)), tipo: "aula" }); (S.aulas ||= {})[ID] = { ts: t }; localStorage.setItem(K, JSON.stringify(S)); } catch { /* sem armazenamento */ }
+}
+// Tela pequena e texto comprido: encolhe a cena aos poucos até caber, sem rolagem
+function caber() {
+  const c = $(".c.on"); if (!c) return; let z = 1; c.style.zoom = 1;
+  while (z > .74 && (c.scrollHeight > c.clientHeight + 1 || [...c.querySelectorAll(".duo div,.duo b,.faixa,.opt")].some((e) => e.scrollWidth > e.clientWidth + 1))) c.style.zoom = z = +(z - .03).toFixed(2);
+}
+addEventListener("resize", caber); document.fonts?.ready.then(caber);
+function ir(n, tocar) {
+  k = Math.max(0, Math.min(F.length, n)); espera = false;
+  const cena = k < F.length ? F[k][1] : "fim";
+  $("#vai").setAttribute("aria-label", k < F.length ? "Próxima fala" : "Próxima aula"); $("#vai").style.visibility = k >= F.length && !PROX ? "hidden" : "";
+  todos(".c").forEach((c) => c.classList.toggle("on", c.id === "c-" + cena));
+  todos(".pers").forEach((p) => { p.classList.toggle("fala", k < F.length && "#" + p.id === lado(F[k][0])); p.style.setProperty("--m", 0); });
+  if (k >= F.length) { concluir(); au.pause(); $("#prog").style.transform = "none"; $("#fala").innerHTML = $("#fala")._h = ""; $("#fim-t").textContent = marcada.q === OPS.q[1] ? "Você acertou a questão." : "A certa era: " + OPS.q[0][OPS.q[1]].replace(/<[^>]+>/g, ""); return botao(); }
+  F.forEach((f, n) => { if (f[4] && k <= n) delete marcada[f[4]]; });
+  for (const op in OPS) opcoes(op, $("#ops-" + op));
+  const n0 = F[k][0], u = som(n0), toca = () => { if (F[k]?.[0] !== n0) return; au.src = SOM[n0]; if (tocar) au.play().catch(() => {}); botao(); };
+  if (typeof u === "string") toca(); else { au.pause(); u.then(toca, () => {}); }
+  botao(); quadro(); caber();
+}
+au.onended = () => { const op = F[k]?.[4]; if (op && marcada[op] == null) { espera = true; todos(".pers").forEach((p) => p.style.setProperty("--m", 0)); quadro(); botao(); } else setTimeout(() => ir(k + 1, true), 250); };
+au.onplay = au.onpause = botao;
+$("#play").onclick = () => { if (k >= F.length) return ir(0, true); if (au.paused) { if (!espera) au.play(); } else au.pause(); };
+$("#volta").onclick = () => ir(k - 1, true);
+$("#vai").onclick = () => { if (k >= F.length) return $("#prox")?.click(); const op = F[k]?.[4]; if (op && marcada[op] == null) { if (!espera) { au.pause(); espera = true; quadro(); } } else ir(k + 1, true); };
+$("#rever").onclick = () => ir(0, true);
+document.addEventListener("keydown", (e) => { if (e.target.closest("button,a")) return; if (e.key === " ") $("#play").click(); if (e.key === "ArrowRight") $("#vai").click(); if (e.key === "ArrowLeft") $("#volta").click(); });
+(function laco() { quadro(); requestAnimationFrame(laco); })();
+ir(0, false); window.aula = { ir, au };
+</script>
+</body>
+</html>
