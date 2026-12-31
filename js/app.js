@@ -243,11 +243,14 @@ const telas = {
   },
 
   mais() {
-    const ms = marcos(); const h = hojeISO();
+    const ms = marcos(), h = hojeISO(), br = (iso) => iso.split("-").reverse().join("/");
+    const meu = ms.find((m) => m.nome.startsWith("Prova")).data, ps = PLANO.provas.map((p) => ({ ...p, data: p.data || meu }));
     return `
+    <div class="card"><h2>Dias de prova</h2><ul class="list">
+      ${ps.map((p) => { const bate = ps.filter((x) => x !== p && x.data === p.data).map((x) => x.nome); return `<li><b>${esc(p.nome)}${p.meu ? " (o seu)" : ""}</b><br>${br(p.data)}, ${p.turno} <span class="tag ${bate.length ? "bad" : "ok"}">${bate.length ? "choca com " + esc(bate.join(" e ")) : "não choca"}</span></li>`; }).join("")}</ul></div>
     <div class="card"><h2>Calendário do concurso</h2><ul class="list">
       ${ms.map((m) => `<li><b>${esc(m.nome)}</b> <span class="tag ${m.status === "confirmado" ? "ok" : m.status === "previsto" ? "warn" : ""}">${m.status}</span><br>
-        <span class="small mut">${m.data.split("-").reverse().join("/")} · ${E.diffDays(h, m.data) >= 0 ? "faltam " + E.diffDays(h, m.data) + " dias" : "passou"} · ${esc(m.fonte || "")}</span>
+        <span class="small mut">${br(m.data)} · ${E.diffDays(h, m.data) >= 0 ? "faltam " + E.diffDays(h, m.data) + " dias" : "passou"} · ${esc(m.fonte || "")}</span>
         ${m.status !== "confirmado" ? `<br><input type="date" data-marco="${esc(m.nome)}" value="${m.data}" style="margin-top:6px">` : ""}</li>`).join("")}</ul></div>
     <div class="linha" style="margin:0 0 14px"><a class="btn" href="#conta">Minha conta</a><a class="btn sec" href="#lembretes">Lembretes</a></div>
     <div class="card"><h2>Fontes gratuitas</h2><ul class="list">${PLANO.fontes.map((f) => `<li><span class="small mut">${esc(f.para)}</span><br><a href="${f.url}" target="_blank" rel="noopener">${esc(f.nome)}</a></li>`).join("")}</ul></div>

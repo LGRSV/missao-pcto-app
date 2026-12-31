@@ -1,7 +1,7 @@
 // Missão PC-TO — service worker: offline + notificações.
-const CACHE = "pctoapp-v29-cfc8b7";
+const CACHE = "pctoapp-v30-cfc8b7";
 const ARQUIVOS = ["./", "index.html", "c/i", "aula.html", "estilo.css", "fontes/barlow-400.woff2", "fontes/barlow-500.woff2", "fontes/barlow-600.woff2", "js/personagens.js", "c/be5f98d3458564b004a5c06db3a8b45b",
-  "js/app.js", "js/engine.js", "js/estado.js", "js/nuvem.js", "js/conta.js", "js/cofre.js", "c/cfc8b7053ddfdf4dc52939855ae62e6b", "c/f8abed3cea38ed0290d51d7343042aa6", "c/3a1960ea50a5b79880bf2a758533e0a4",
+  "js/app.js", "js/engine.js", "js/estado.js", "js/nuvem.js", "js/conta.js", "js/cofre.js", "c/cfc8b7053ddfdf4dc52939855ae62e6b", "c/f8abed3cea38ed0290d51d7343042aa6", "c/8ff1d327388a1b62a60f812ace3a59a9",
   "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
