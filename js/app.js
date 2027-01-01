@@ -16,6 +16,8 @@ let Q = null, PLANO = null, S = null, AULAS = [], BASE = null;
 // Dois cargos no mesmo app; a escolha fica no aparelho. Aula em comum vale nos dois.
 const CARGO = "missaopcto.modulo", cargo = () => { try { return localStorage.getItem(CARGO) === "perito" ? "perito" : "agente"; } catch { return "agente"; } };
 let rapida = null, crono = null, quiz = { disc: "", idx: 0, modo: "treino" };
+// o bloco de 50 min continua contando ao sair do app ou abrir uma aula
+function guardarCrono() { try { if (crono) localStorage.setItem(KEY + ".crono", JSON.stringify(crono)); else localStorage.removeItem(KEY + ".crono"); } catch { /* sem armazenamento */ } }
 
 // ------------------------------------------------------------------ estado
 function carregar() {
@@ -272,8 +274,8 @@ function iniciarRapida() {
   let itens = cards;
   if (itens.length < 10) {
     const fraca = E.disciplinaMaisFraca(desempenho());
-    const pool = Q.questoes.filter((q) => !resp(q.n) && (!fraca || q.disc === fraca));
-    const resto = (pool.length ? pool : Q.questoes.filter((q) => !resp(q.n))).slice(0, 10 - itens.length);
+    const livres = Q.questoes.filter((q) => !resp(q.n)); // primeiro a matéria mais fraca, depois as outras até dar 10
+    const resto = [...livres.filter((q) => q.disc === fraca), ...livres.filter((q) => q.disc !== fraca)].slice(0, 10 - itens.length);
     itens = itens.concat(resto.map((q) => ({ tipo: "q", q })));
   }
   rapida = { itens, i: 0, inicio: Date.now(), virado: false, feitas: 0, certas: 0 };
@@ -333,7 +335,7 @@ document.addEventListener("click", async (ev) => {
     rapida.i++; render();
   }
   else if (a === "rapida-fim") fimRapida();
-  else if (a === "cargo") { try { localStorage.setItem(CARGO, b.dataset.cargo); } catch { /* sem armazenamento */ } quiz = { ...quiz, disc: "", idx: 0 }; rapida = crono = null; usarCargo(); render(); scrollTo(0, 0); }
+  else if (a === "cargo") { try { localStorage.setItem(CARGO, b.dataset.cargo); } catch { /* sem armazenamento */ } quiz = { ...quiz, disc: "", idx: 0 }; rapida = null; usarCargo(); render(); scrollTo(0, 0); }
   else if (a === "resp") { responder(b.dataset.n, b.dataset.l); render(); }
   else if (a === "refazer") { S.respostas[b.dataset.n] = { apagada: true, ts: Date.now() }; salvar(); render(); }
   else if (a === "card") criarCartao(Q.questoes.find((x) => x.n == b.dataset.n));
@@ -341,16 +343,16 @@ document.addEventListener("click", async (ev) => {
   else if (a === "fazer") { quiz.disc = b.dataset.d; quiz.idx = 0; location.hash = "#questoes"; scrollTo(0, 0); }
   else if (a === "qnext") { quiz.idx++; render(); }
   else if (a === "qprev") { quiz.idx = Math.max(0, quiz.idx - 1); render(); }
-  else if (a === "crono-ini") { crono = { disc: $("#cdisc").value, inicio: Date.now(), acumulado: 0, desde: Date.now(), parado: false }; render(); }
+  else if (a === "crono-ini") { crono = { disc: $("#cdisc").value, inicio: Date.now(), acumulado: 0, desde: Date.now(), parado: false }; guardarCrono(); render(); }
   else if (a === "crono-pausar") {
     if (crono.parado) { crono.desde = Date.now(); crono.parado = false; }
     else { crono.acumulado += Date.now() - crono.desde; crono.parado = true; }
-    render();
+    guardarCrono(); render();
   }
   else if (a === "crono-fim") {
-    const ms = crono.acumulado + (crono.parado ? 0 : Date.now() - crono.desde); const min = Math.max(1, Math.round(ms / 60000));
+    const ms = crono.acumulado + (crono.parado ? 0 : Date.now() - crono.desde); const min = Math.min(50, Math.max(1, Math.round(ms / 60000))); // esquecido aberto, conta só o bloco
     registrarSessao({ inicio: crono.inicio, fim: Date.now(), min, tipo: "bloco", disc: crono.disc });
-    toast(`Bloco registrado: ${min} min de ${esc(crono.disc)}.`); crono = null; render();
+    toast(`Bloco registrado: ${min} min de ${esc(crono.disc)}.`); crono = null; guardarCrono(); render();
   }
   else if (a === "ics") {
     const h = hojeISO(); const dias = [];
@@ -419,11 +421,12 @@ function usarCargo() {
 }
 (async function init() {
   carregar(); Cofre.ligar(Nuvem.chave);
+  try { crono = JSON.parse(localStorage.getItem(KEY + ".crono")); } catch { crono = null; }
   if (Nuvem.ligado()) await conteudo().catch((e) => { if (Nuvem.ligado()) throw e; });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   Conta.ligar({ toast,
     async entrou(outro) { await conteudo(); if (outro) { S = St.estadoPadrao(); localStorage.removeItem(KEY); carregar(); } Conta.limpar(); await sincronizar(); location.hash = "#hoje"; render(); scrollTo(0, 0); },
-    async saindo() { await Nuvem.sincronizar(() => S, () => {}); await Nuvem.sair(); clearTimeout(tNuvem); rapida = crono = null; localStorage.removeItem(KEY); S = St.estadoPadrao(); carregar(); Conta.limpar(); location.hash = ""; render(); } });
+    async saindo() { await Nuvem.sincronizar(() => S, () => {}); await Nuvem.sair(); clearTimeout(tNuvem); rapida = crono = null; guardarCrono(); localStorage.removeItem(KEY); S = St.estadoPadrao(); carregar(); Conta.limpar(); location.hash = ""; render(); } });
   addEventListener("saiu", () => { Conta.limpar(); render(); });
   render(); verificarLembretes(); sincronizar();
 })().catch((e) => { if (e.semChave) return location.replace("../missao-pcto-app/"); $("#view").innerHTML = `<div class="card">Erro ao carregar: ${esc(e.message)}</div>`; });

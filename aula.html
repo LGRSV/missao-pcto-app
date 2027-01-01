@@ -17,7 +17,7 @@ body{padding:0!important;background:#121315;color:#ededea}
 .trilho{flex:1;height:4px;border-radius:9px;background:#ffffff24;overflow:hidden}.trilho i{display:block;height:100%;background:#f0b63c;transform-origin:left;transform:scaleX(0)}
 .lousa{position:relative;margin:12px 0 0;background:#fafaf8;color:#18191b;border-radius:22px;overflow:hidden}
 .c{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;overflow:hidden auto}
-.c.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.c.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}.c:not(.on){pointer-events:none}
 .c h2{font-size:clamp(1.55rem,6.4vw,2.7rem);line-height:1.1;letter-spacing:-.008em;margin:0;font-weight:600;text-wrap:balance}
 .r{opacity:0;transform:translateY(12px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}.r.on{opacity:1;transform:none}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
