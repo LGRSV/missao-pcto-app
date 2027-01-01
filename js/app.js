@@ -130,7 +130,7 @@ const telas = {
     for (let i = 1; i < paradas.length; i++) { const [x0, y0] = pt(i - 1), [x1, y1] = pt(i); rio += ` C${x0} ${y0 + 74} ${x1} ${y1 - 74} ${x1} ${y1}`; }
     return `
     <div class="lado">
-      <div class="cargos" role="group" aria-label="Cargo">${[["agente", "Agente"], ["perito", "Perito em engenharia elétrica"]].map(([c, n]) => `<button data-act="cargo" data-c="${c}" aria-pressed="${c === cargo()}">${n}</button>`).join("")}</div>
+      <div class="cargos" role="group" aria-label="Cargo">${[["agente", "Agente"], ["perito", "Perito em engenharia elétrica"]].map(([c, n]) => `<button data-act="cargo" data-cargo="${c}" aria-pressed="${c === cargo()}">${n}</button>`).join("")}</div>
       <div class="topo"><div><h1>${E.diffDays(h, prova.data)} dias para a prova</h1>
         <p>${prox ? `${esc(prox.nome)}: ${br(prox.data)}` : ""}${seq ? ` · ${seq} ${seq > 1 ? "dias seguidos" : "dia seguido"}` : ""}</p></div>
         <div class="anel" style="--p:${Math.min(100, (feito / meta) * 100)}"><span><b>${feito}</b>de ${meta} min</span></div></div>
@@ -333,7 +333,7 @@ document.addEventListener("click", async (ev) => {
     rapida.i++; render();
   }
   else if (a === "rapida-fim") fimRapida();
-  else if (a === "cargo") { try { localStorage.setItem(CARGO, b.dataset.c); } catch { /* sem armazenamento */ } quiz = { ...quiz, disc: "", idx: 0 }; rapida = crono = null; usarCargo(); render(); scrollTo(0, 0); }
+  else if (a === "cargo") { try { localStorage.setItem(CARGO, b.dataset.cargo); } catch { /* sem armazenamento */ } quiz = { ...quiz, disc: "", idx: 0 }; rapida = crono = null; usarCargo(); render(); scrollTo(0, 0); }
   else if (a === "resp") { responder(b.dataset.n, b.dataset.l); render(); }
   else if (a === "refazer") { S.respostas[b.dataset.n] = { apagada: true, ts: Date.now() }; salvar(); render(); }
   else if (a === "card") criarCartao(Q.questoes.find((x) => x.n == b.dataset.n));
