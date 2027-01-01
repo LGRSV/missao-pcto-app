@@ -86,7 +86,8 @@ const antes = (n) => (n && F[n - 1][1] === F[n][1] ? F[n - 1][2] : 0);
 // baixa tudo uma vez para o service worker guardar (aula funciona sem internet)
 const SOM = {}, som = (n) => (SOM[n] ??= Cofre.som(`aulas/${ID}/${n}.m4a`).then((u) => (SOM[n] = u), (e) => { delete SOM[n]; throw e; })); await som(F[0][0]); for (const [n] of F) if (!SOM[n]) som(n).catch(() => {});
 const mao = ID === "flagrante"; // só ela tem cenas desenhadas à mão
-const LISTA = await Cofre.json("aulas/lista.json").catch(() => []), PROX = LISTA[LISTA.findIndex((x) => x.id === ID) + 1]; // a seguinte na trilha
+const PER = (() => { try { return localStorage.getItem("missaopcto.modulo") === "perito"; } catch { return false; } })();
+const LISTA = await (PER ? Cofre.json("data/perito.json").then((x) => x.aulas) : Cofre.json("aulas/lista.json")).catch(() => []), PROX = LISTA[LISTA.findIndex((x) => x.id === ID) + 1]; // a seguinte na trilha
 $("#fim-p").textContent = PROX ? `A seguir: ${PROX.titulo}` : "Esta era a última aula da trilha."; if (PROX) $("#prox").href = `aula.html?a=${PROX.id}`; else $("#prox").remove();
 const marcada = {}, au = new Audio(); au.preload = "auto";
 let k = 0, espera = false;
