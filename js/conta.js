@@ -21,7 +21,7 @@ export function usuarios() {
   <form class="card" id="fu"><h2>Novo usuário</h2><label for="no">Nome</label><input id="no" maxlength="60" autocomplete="off" required><label for="ue">E-mail</label><input id="ue" type="email" autocomplete="off" autocapitalize="none" required>
   <label for="us">Senha</label><input id="us" autocomplete="off" autocapitalize="none" minlength="8" required value="${nova()}"><p class="erro" id="er" role="alert"></p><button class="btn full">Criar usuário</button></form>
   <div class="card"><h2>${U.length} ${U.length > 1 ? "usuários" : "usuário"}</h2><ul class="list">${U.map((u) => `<li><button class="us" data-c="abre" data-i="${u.id}" aria-expanded="${aberto === u.id}"><b>${esc(u.nome)}</b>${u.admin ? ' <span class="tag">administrador</span>' : u.ativo ? "" : ' <span class="tag bad">bloqueado</span>'}<br><span class="mut">${esc(u.email)}<br>${quando(u.visto)}, ${u.aulas} aulas, ${u.questoes} questões</span></button>
-  ${aberto === u.id && u.id !== Nuvem.conta().id ? `<div class="row"><button class="btn sec" data-c="senha" data-i="${u.id}">Nova senha</button><button class="btn sec" data-c="ativo" data-i="${u.id}">${u.ativo ? "Bloquear" : "Liberar"}</button></div>` : ""}</li>`).join("")}</ul></div>`;
+  ${aberto === u.id && u.id !== Nuvem.conta().id ? `<div class="row"><button class="btn sec" data-c="senha" data-i="${u.id}">Nova senha</button><button class="btn sec" data-c="ativo" data-i="${u.id}">${u.ativo ? "Bloquear" : "Liberar"}</button></div><button class="btn sec full" style="margin-top:10px" data-c="perito" data-i="${u.id}">${u.perito ? "Tirar o Perito" : "Liberar o Perito"}</button>` : ""}</li>`).join("")}</ul></div>`;
 }
 const pinta = () => { if (location.hash === "#usuarios") $("#view").innerHTML = usuarios(); };
 export const limpar = () => { U = feito = null; aberto = 0; };
@@ -41,8 +41,8 @@ export function ligar({ toast, entrou, saindo }) {
     b.disabled = true;
     try {
       if (a === "sair") return await saindo();
-      const u = U.find((x) => x.id === i), d = a === "senha" ? { acao: a, id: i, senha: nova() } : { acao: a, id: i, ativo: !u.ativo };
-      U = (await Nuvem.pedir("usuarios", d)).usuarios; feito = a === "senha" ? { email: u.email, senha: d.senha } : null; pinta(); if (feito) scrollTo(0, 0); else toast(d.ativo ? "Liberado." : "Bloqueado.");
+      const u = U.find((x) => x.id === i), d = a === "senha" ? { acao: a, id: i, senha: nova() } : a === "perito" ? { acao: a, id: i, perito: !u.perito } : { acao: a, id: i, ativo: !u.ativo };
+      U = (await Nuvem.pedir("usuarios", d)).usuarios; feito = a === "senha" ? { email: u.email, senha: d.senha } : null; pinta(); if (feito) scrollTo(0, 0); else toast(a === "perito" ? (d.perito ? "Perito liberado." : "Perito retirado.") : d.ativo ? "Liberado." : "Bloqueado.");
     } catch (e) { toast(esc(e.message)); } finally { b.disabled = false; }
   });
 }

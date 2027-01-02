@@ -14,7 +14,7 @@ const agoraMin = () => E.localParts(Date.now()).min;
 
 let Q = null, PLANO = null, S = null, AULAS = [], BASE = null;
 // Dois cargos no mesmo app; a escolha fica no aparelho. Aula em comum vale nos dois.
-const CARGO = "missaopcto.modulo", cargo = () => { try { return localStorage.getItem(CARGO) === "perito" ? "perito" : "agente"; } catch { return "agente"; } };
+const CARGO = "missaopcto.modulo", cargo = () => { try { return Nuvem.conta().perito && localStorage.getItem(CARGO) === "perito" ? "perito" : "agente"; } catch { return "agente"; } };
 let rapida = null, crono = null, quiz = { disc: "", idx: 0, modo: "treino" };
 // o bloco de 50 min continua contando ao sair do app ou abrir uma aula
 function guardarCrono() { try { if (crono) localStorage.setItem(KEY + ".crono", JSON.stringify(crono)); else localStorage.removeItem(KEY + ".crono"); } catch { /* sem armazenamento */ } }
@@ -132,7 +132,7 @@ const telas = {
     for (let i = 1; i < paradas.length; i++) { const [x0, y0] = pt(i - 1), [x1, y1] = pt(i); rio += ` C${x0} ${y0 + 74} ${x1} ${y1 - 74} ${x1} ${y1}`; }
     return `
     <div class="lado">
-      <div class="cargos" role="group" aria-label="Cargo">${[["agente", "Agente"], ["perito", "Perito em engenharia elétrica"]].map(([c, n]) => `<button data-act="cargo" data-cargo="${c}" aria-pressed="${c === cargo()}">${n}</button>`).join("")}</div>
+      <div class="cargos" ${Nuvem.conta().perito ? "" : "hidden"} role="group" aria-label="Cargo">${[["agente", "Agente"], ["perito", "Perito em engenharia elétrica"]].map(([c, n]) => `<button data-act="cargo" data-cargo="${c}" aria-pressed="${c === cargo()}">${n}</button>`).join("")}</div>
       <div class="topo"><div><h1>${E.diffDays(h, prova.data)} dias para a prova</h1>
         <p>${prox ? `${esc(prox.nome)}: ${br(prox.data)}` : ""}${seq ? ` · ${seq} ${seq > 1 ? "dias seguidos" : "dia seguido"}` : ""}</p></div>
         <div class="anel" style="--p:${Math.min(100, (feito / meta) * 100)}"><span><b>${feito}</b>de ${meta} min</span></div></div>
@@ -427,6 +427,6 @@ function usarCargo() {
   Conta.ligar({ toast,
     async entrou(outro) { await conteudo(); if (outro) { S = St.estadoPadrao(); localStorage.removeItem(KEY); carregar(); } Conta.limpar(); await sincronizar(); location.hash = "#hoje"; render(); scrollTo(0, 0); },
     async saindo() { await Nuvem.sincronizar(() => S, () => {}); await Nuvem.sair(); clearTimeout(tNuvem); rapida = crono = null; guardarCrono(); localStorage.removeItem(KEY); S = St.estadoPadrao(); carregar(); Conta.limpar(); location.hash = ""; render(); } });
-  addEventListener("saiu", () => { Conta.limpar(); render(); });
+  addEventListener("saiu", () => { Conta.limpar(); render(); }); addEventListener("cargo", () => { usarCargo(); quiz = { ...quiz, disc: "", idx: 0 }; rapida = null; render(); });
   render(); verificarLembretes(); sincronizar();
 })().catch((e) => { if (e.semChave) return location.replace("../missao-pcto-app/"); $("#view").innerHTML = `<div class="card">Erro ao carregar: ${esc(e.message)}</div>`; });

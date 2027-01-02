@@ -33,7 +33,8 @@ export function sincronizar(ler, aplicar) {
   return rodando ??= (async () => {
     const dono = N.id;
     for (let i = 0; i < 3; i++) {
-      const { estado, versao } = await pedir("estado"); if (N.id !== dono) return false;
+      const { estado, versao, perito } = await pedir("estado"); if (N.id !== dono) return false;
+      if (!!perito !== !!N.perito) { N.perito = !!perito; guardar(); dispatchEvent(new Event("cargo")); } // o administrador liberou ou tirou o Perito
       const junto = estado ? juntar(ler(), estado) : ler(), r = await pedir("estado", { estado: { ...junto, log: [] }, versao });
       if (r.conflito) continue; if (N.id !== dono) return false;
       aplicar(estado ? juntar(ler(), junto) : ler()); return true;
